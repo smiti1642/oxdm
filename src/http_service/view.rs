@@ -430,6 +430,7 @@ fn ServedCameras(
                                 th { {i18n::t(locale, "http_served_name")} }
                                 th { {i18n::t(locale, "http_served_address")} }
                                 th { {i18n::t(locale, "http_served_login")} }
+                                th {}
                             }
                         }
                         tbody {
@@ -440,6 +441,21 @@ fn ServedCameras(
                                     td { "{device.target}" }
                                     td {
                                         {i18n::t(locale, if device.has_credentials { "http_served_has_login" } else { "http_served_no_login" })}
+                                    }
+                                    td {
+                                        button {
+                                            class: "btn btn-sm btn-ghost",
+                                            onclick: {
+                                                let target = device.target.clone();
+                                                move |_| {
+                                                    if let Err(error) = crate::util::open_web_page(&target) {
+                                                        ctx.push_toast(ToastLevel::Error, error);
+                                                    }
+                                                }
+                                            },
+                                            Icon { name: "globe", size: 12 }
+                                            {i18n::t(locale, "http_served_open")}
+                                        }
                                     }
                                 }
                             }

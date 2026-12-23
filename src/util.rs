@@ -220,6 +220,30 @@ pub fn extract_ip(addr: &str) -> String {
         .to_string()
 }
 
+/// The address of the web page that a device serves next to ONVIF: scheme, host
+/// and port of its ONVIF address. `None` for an address that is not HTTP(S). A
+/// login in the address is left out, so that it reaches no browser history.
+///
+/// - `http://192.168.1.10:8080/onvif/device_service` → `http://192.168.1.10:8080/`
+pub fn web_page_url(addr: &str) -> Option<String> {
+    let mut url = reqwest::Url::parse(addr).ok()?;
+    if !matches!(url.scheme(), "http" | "https") || url.host_str().is_none() {
+        return None;
+    }
+    url.set_username("").ok()?;
+    url.set_password(None).ok()?;
+    url.set_path("/");
+    url.set_query(None);
+    url.set_fragment(None);
+    Some(url.into())
+}
+
+/// Open the web page of the device at `addr` in the default browser.
+pub fn open_web_page(addr: &str) -> Result<(), String> {
+    let url = web_page_url(addr).ok_or_else(|| format!("No web address in {addr}"))?;
+    opener::open_browser(url).map_err(|error| error.to_string())
+}
+
 /// Decode percent-encoded UTF-8 strings (e.g. from ONVIF scopes).
 ///
 /// Handles multi-byte UTF-8 sequences correctly (e.g. `%C3%A9` → `é`).
@@ -493,6 +517,38 @@ mod tests {
         // Reassembling each side reproduces the original line.
         let l: String = left.iter().map(|s| s.text.as_str()).collect();
         assert_eq!(l, "  <tt:Manufacturer>oxvif-mock</tt:Manufacturer>");
+    }
+
+    #[test]
+    fn web_page_url_keeps_scheme_host_and_port_only() {
+        for (addr, expected) in [
+            (
+                "http://192.168.1.10/onvif/device_service",
+                Some("http://192.168.1.10/"),
+            ),
+            (
+                "http://192.168.1.10:8080/onvif/device_service?x=1#y",
+                Some("http://192.168.1.10:8080/"),
+            ),
+            (
+                "https://camera.example:8443/onvif/device",
+                Some("https://camera.example:8443/"),
+            ),
+            (
+                "http://[2001:db8::7]:81/onvif",
+                Some("http://[2001:db8::7]:81/"),
+            ),
+            // A login in the address is not handed to the browser.
+            (
+                "http://viewer-51:secret-52@192.168.1.10/onvif",
+                Some("http://192.168.1.10/"),
+            ),
+            ("rtsp://192.168.1.10/stream", None),
+            ("192.168.1.10", None),
+            ("", None),
+        ] {
+            assert_eq!(web_page_url(addr).as_deref(), expected, "{addr}");
+        }
     }
 
     #[test]

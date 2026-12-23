@@ -19,6 +19,9 @@ Changelog tracking starts at 0.1.5.
 - The page shows the address, the token, the cameras with their IDs, a request
   to try and the latest requests. The service listens on 127.0.0.1 only and
   stops when OxDM closes.
+- Add *Open web page* to the menu of a device, and a *Web page* button for each
+  camera of the HTTP service. Both open the page that the device serves itself
+  in the default browser. A login in the address is not passed on.
 
 ### Changed
 

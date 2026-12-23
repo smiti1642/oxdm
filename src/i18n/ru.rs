@@ -637,6 +637,8 @@ pub fn get(key: &str) -> Option<&'static str> {
 
         // ── Context Menu ────────────────────────────────────────────────────
         "ctx_copy_addr" => "Копир. адрес",
+        "ctx_open_web" => "Открыть веб-страницу",
+        "http_served_open" => "Веб-страница",
         "ctx_copied" => "Скопировано.",
         "ctx_delete" => "Удалить",
         "ctx_delete_confirm" => "Удалить устройство «{name}»?",

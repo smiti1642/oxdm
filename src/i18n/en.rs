@@ -472,6 +472,8 @@ pub fn get(key: &str) -> Option<&'static str> {
 
         // ── Context Menu ────────────────────────────────────────────────────
         "ctx_copy_addr" => "Copy address",
+        "ctx_open_web" => "Open web page",
+        "http_served_open" => "Web page",
         "ctx_copied" => "Copied to clipboard.",
         "ctx_delete" => "Delete",
         "ctx_delete_confirm" => "Delete device \"{name}\"?",

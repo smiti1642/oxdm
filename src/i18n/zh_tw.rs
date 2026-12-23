@@ -617,6 +617,8 @@ pub fn get(key: &str) -> Option<&'static str> {
 
         // ── Context Menu ────────────────────────────────────────────────────
         "ctx_copy_addr" => "複製位址",
+        "ctx_open_web" => "開啟網頁",
+        "http_served_open" => "網頁",
         "ctx_copied" => "已複製到剪貼簿。",
         "ctx_delete" => "刪除",
         "ctx_delete_confirm" => "確定刪除裝置「{name}」？",

@@ -900,6 +900,19 @@ fn DeviceCard(
                     },
                 }
 
+                // ── Shared: the device's own web page, in the browser ───
+                CtxMenuItem {
+                    icon: "globe",
+                    label: i18n::t(locale, "ctx_open_web"),
+                    on_click: move |_| {
+                        ctx_menu.set(None);
+                        let addr = devices.peek().get(index).map(|device| device.addr.clone());
+                        if let Err(e) = util::open_web_page(addr.as_deref().unwrap_or_default()) {
+                            ctx.push_toast(ToastLevel::Error, e);
+                        }
+                    },
+                }
+
                 // ── Shared: add to a HealthCheck group ──────────────────
                 CtxMenuItem {
                     icon: "list-plus",

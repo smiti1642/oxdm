@@ -128,6 +128,9 @@ The equivalent Fedora packages are `webkit2gtk4.1-devel`, `gtk3-devel`,
 - **Camera clones (mocks)** — record a real camera, serve it offline, and diff
   its response shapes against a reference.
   [See below](#camera-clones-and-the-quirks-diff).
+- **Device web page** — right-click a device and choose *Open web page* to see the
+  page the device serves itself, in your browser. A camera simulated by oxvif
+  shows its settings page there once OxDM and its CLI use an oxvif that has it.
 - **HTTP service** — start oxvif's read-only HTTP/JSON service from OxDM, so
   that programs in any language can read your cameras without speaking ONVIF.
   [See below](#http-service-for-other-programs).
