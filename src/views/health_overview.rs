@@ -1726,6 +1726,9 @@ fn likely_cause(
                 (false, _) => LikelyCause::BrandQuirk,
             }
         }
+        // `ErrorClass` is non-exhaustive from oxvif 0.19. A class that a later
+        // oxvif adds has no cause of its own here yet.
+        _ => LikelyCause::BrandQuirk,
     }
 }
 

@@ -73,7 +73,7 @@ cargo build --locked
 The executable is **`oxdm`** (the crate is published as
 `oxvif-device-manager` because the shorter name was already taken).
 
-The oxvif 0.18 SDK supports Rust 1.88. Use current stable Rust for the full
+The oxvif 0.19 SDK supports Rust 1.88. Use current stable Rust for the full
 OxDM desktop build. `--locked` uses the dependency versions shipped with the crate.
 
 On Linux, install the WebKitGTK/wry development packages first. For example, on
