@@ -91,6 +91,8 @@ pub enum View {
     /// with an exportable cross-brand conformance report.
     HealthOverview,
     Console,
+    /// Global: start and stop the oxvif HTTP service for other programs.
+    HttpService,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]

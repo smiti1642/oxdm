@@ -155,6 +155,16 @@ src/
     go2rtc.rs              Spawns the go2rtc helper binary for RTSP-grade
                            playback (H.265 transcode). Optional + lazy.
 
+  http_service/            The oxvif HTTP service, started from OxDM
+    mod.rs                 Controller for `serve` of the bundled CLI as a
+                           child process: device IDs, the cameras document
+                           written to its stdin, the token file, the ready
+                           line and the request log
+    view.rs                HttpServiceView (View::HttpService, the server
+                           button of the top bar)
+    tests.rs               Unit tests, plus two ignored tests that start the
+                           bundled CLI (OXDM_OXVIF_TEST)
+
   components/
     mod.rs
     topbar.rs              Theme + locale toggle + help (opens About)
@@ -290,6 +300,27 @@ TLS, no redirects/downgrade, a 10-second total deadline and a 16 MiB cap. Failed
 Digest must never fall back to Basic. There is no raw TCP authentication path or
 TLS bypass toggle. Existing config files with `tls_strict` still deserialize;
 that obsolete field is ignored. WS-Discovery also has its own protocol.
+
+## HTTP service
+
+`http_service` starts `oxvif serve` of the bundled CLI (the console's
+executable) and follows it. Rules that keep it safe:
+
+- Camera passwords go to the CLI only in the cameras document on its standard
+  input (`--cameras-stdin`). Never write them to a file, an argument or the
+  environment.
+- The service is stopped over the same pipe (`--control-stdin`), and it stops
+  itself when the pipe closes. So the child is deliberately not `kill_on_drop`:
+  when OxDM ends, the service unsubscribes from the cameras and exits.
+- Only a CLI whose grammar marks `serve` with `hosted_service: "serve_stdin_v1"`
+  can be started; `scripts/stage-console-cli.py` refuses to bundle another.
+- The service listens on 127.0.0.1 only. Its token is in
+  `~/.oxdm/http-service-token`; it is not a camera credential.
+- Device IDs come from `device_ids` and depend on names and addresses only,
+  because they are part of the URLs that other programs store.
+
+The two ignored tests need `OXDM_OXVIF_TEST` set to the CLI; the bundle check
+runs them together with the console's.
 
 ## Adding a new view
 

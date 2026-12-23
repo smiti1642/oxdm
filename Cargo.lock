@@ -3727,6 +3727,7 @@ dependencies = [
  "base64 0.22.1",
  "dioxus",
  "dirs",
+ "getrandom 0.3.4",
  "ico",
  "if-addrs 0.15.0",
  "image",

@@ -8,9 +8,24 @@ Changelog tracking starts at 0.1.5.
 
 ## [Unreleased]
 
+### Added
+
+- Add an HTTP service page, opened with the server button of the top bar. It
+  starts the HTTP/JSON service of the bundled oxvif CLI, so that other programs
+  on the computer can read cameras without speaking ONVIF. The service can
+  offer the cameras of the OxDM list with the logins OxDM holds, the cameras
+  registered with the oxvif CLI, or simulated cameras of a fleet manifest.
+  Passwords of the OxDM list are handed over in memory and reach no file.
+- The page shows the address, the token, the cameras with their IDs, a request
+  to try and the latest requests. The service listens on 127.0.0.1 only and
+  stops when OxDM closes.
+
 ### Changed
 
 - Use oxvif 0.19.0 and update the About version and Quirks baseline stamp.
+- The bundled oxvif CLI has to offer the HTTP service to a starting program
+  (`hosted_service: "serve_stdin_v1"`); packaging refuses an older one. The
+  console coverage lists `serve` as started from the HTTP service page.
 
 ## [0.5.0] - 2026-11-19
 

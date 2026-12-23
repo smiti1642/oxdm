@@ -5,6 +5,7 @@ mod api;
 mod components;
 mod console;
 mod device_ops;
+mod http_service;
 mod i18n;
 mod mock_servers;
 mod persist;
@@ -182,6 +183,7 @@ fn App() -> Element {
     };
     use_context_provider(|| ctx);
     let mut console = console::provide();
+    http_service::provide();
 
     // Auto-save appearance and logging preferences.
     use_effect(move || {

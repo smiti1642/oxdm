@@ -51,6 +51,7 @@ pub fn MainContent() -> Element {
                 View::Welcome         => rsx! { WelcomeView {} },
                 View::HealthOverview  => rsx! { HealthOverviewView {} },
                 View::Console         => rsx! { crate::console::ConsoleView {} },
+                View::HttpService     => rsx! { crate::http_service::HttpServiceView {} },
                 View::DeviceSettings  => rsx! { DeviceSettingsView { key: "{addr_key}", addr, creds } },
                 View::LiveVideo       => rsx! { LiveVideoView      { key: "{addr_key}", addr, creds } },
                 View::ImagingSettings => rsx! { ImagingView        { key: "{addr_key}", addr, creds } },

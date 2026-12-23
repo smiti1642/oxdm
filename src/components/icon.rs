@@ -302,6 +302,12 @@ fn icon_paths(name: &str) -> Element {
         "activity" => rsx! {
             polyline { points: "22 12 18 12 15 21 9 3 6 12 2 12" }
         },
+        "server" => rsx! {
+            rect { x: "2", y: "2", width: "20", height: "8", rx: "2", ry: "2" }
+            rect { x: "2", y: "14", width: "20", height: "8", rx: "2", ry: "2" }
+            line { x1: "6", x2: "6.01", y1: "6", y2: "6" }
+            line { x1: "6", x2: "6.01", y1: "18", y2: "18" }
+        },
         "zap" => rsx! {
             polygon { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" }
         },

@@ -59,6 +59,16 @@ pub fn Topbar() -> Element {
                 }
                 button {
                     class: "icon-btn",
+                    title: i18n::t(locale, "http_title"),
+                    aria_label: i18n::t(locale, "http_title"),
+                    onclick: {
+                        let mut view_sig = ctx.view;
+                        move |_| view_sig.set(View::HttpService)
+                    },
+                    Icon { name: "server", size: 16 }
+                }
+                button {
+                    class: "icon-btn",
                     title: i18n::t(locale, "hbatch_title"),
                     onclick: {
                         let mut view_sig = ctx.view;

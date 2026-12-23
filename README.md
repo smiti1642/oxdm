@@ -17,6 +17,7 @@ monitoring. See the [release notes](docs/release-0.5.0.md) and
 - [Features](#features)
 - [Diagnostics — the ONVIF health check](#diagnostics--the-onvif-health-check)
 - [Camera clones and the Quirks diff](#camera-clones-and-the-quirks-diff)
+- [HTTP service for other programs](#http-service-for-other-programs)
 - [Trying it without a camera](#trying-it-without-a-camera)
 - [Development](#development)
 
@@ -127,6 +128,9 @@ The equivalent Fedora packages are `webkit2gtk4.1-devel`, `gtk3-devel`,
 - **Camera clones (mocks)** — record a real camera, serve it offline, and diff
   its response shapes against a reference.
   [See below](#camera-clones-and-the-quirks-diff).
+- **HTTP service** — start oxvif's read-only HTTP/JSON service from OxDM, so
+  that programs in any language can read your cameras without speaking ONVIF.
+  [See below](#http-service-for-other-programs).
 - **Localisation and theming** — three themes (Dark / Light / Classic);
   English, 繁體中文, and Русский locales; keyboard shortcuts; an in-app log
   viewer; and an optional on-disk log file.
@@ -264,6 +268,35 @@ These limits are surfaced in the UI too, not only here.
 Built on `oxvif`'s
 [`metamorph-server`](https://github.com/smiti1642/oxvif#metamorph-metamorph--metamorph-server-features)
 feature, which is enabled in the default build.
+
+## HTTP service for other programs
+
+The server button in the top bar opens a page that starts `oxvif serve`, the
+HTTP/JSON service of the oxvif CLI that comes with OxDM. Other programs on the
+computer can then read device information, profiles, stream addresses,
+snapshots, health checks and live events with plain HTTP requests. The service
+reads from cameras and never changes them.
+
+| Cameras | What the service offers |
+| --- | --- |
+| OxDM list | The devices of OxDM's list, with the logins OxDM holds. OxDM hands them to the CLI in memory, so no password reaches a file. |
+| oxvif CLI | The devices registered in the console with `device add`, with the logins of the system credential store. |
+| Simulated | The cameras of a fleet manifest, with paths to control them, for test suites. |
+
+- The service listens on `127.0.0.1` only, and every request needs the token
+  that the page shows. The token is kept in `~/.oxdm/http-service-token` and
+  stays the same until you replace it.
+- A camera of the OxDM list gets its name as ID, for example `front-door`. If
+  several cameras share a name, or a name has no ASCII letters or digits, the
+  address is added: `ipc-2431-192-168-1-10`. The page lists the IDs and shows
+  a request to try.
+- The cameras are fixed when the service starts. Start it again after a change
+  to the list or to a login.
+- The service stops when you stop it or when OxDM closes.
+
+The paths and answers are described in the
+[oxvif HTTP service guide](https://github.com/smiti1642/oxvif/blob/develop/docs/http-service.md)
+and at `/openapi.json` of the running service.
 
 ## Trying it without a camera
 

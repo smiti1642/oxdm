@@ -69,6 +69,11 @@ impl RunPresentation {
 }
 
 impl ConsoleState {
+    /// The oxvif CLI the console runs: the bundled one, or the user's choice.
+    pub(crate) fn executable(&self) -> Option<PathBuf> {
+        self.executable.read().clone()
+    }
+
     pub(crate) fn enter(mut self, mut ctx: Ctx) {
         let current = *ctx.view.peek();
         if current != View::Console {

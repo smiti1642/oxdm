@@ -48,6 +48,7 @@ pub struct Node {
     description: Option<Description>,
     console: Option<Console>,
     external_terminal: Option<String>,
+    hosted_service: Option<String>,
     pub arguments: Vec<Argument>,
     subcommands: Vec<Self>,
 }
@@ -692,6 +693,12 @@ impl Node {
             && self.external_terminal.as_deref() == Some("manage_v1")
     }
 
+    /// The command that the HTTP service page starts, see `crate::http_service`.
+    fn hosts_service(&self) -> bool {
+        self.command_id.as_deref() == Some("serve")
+            && self.hosted_service.as_deref() == Some(crate::http_service::HOSTED_SERVICE)
+    }
+
     fn requires_saved_selector(&self) -> bool {
         matches!(
             self.command_id.as_deref(),
@@ -753,6 +760,11 @@ impl Console {
 }
 
 impl Grammar {
+    /// Whether this CLI can be started as the HTTP service of OxDM.
+    pub fn hosts_service(&self) -> bool {
+        self.root.subcommands.iter().any(Node::hosts_service)
+    }
+
     #[cfg(test)]
     pub(super) fn command_coverage(&self) -> Vec<(String, &'static str)> {
         fn visit(
@@ -764,6 +776,8 @@ impl Grammar {
             if node.command_id.is_some() {
                 let mode = if node.external_manage() {
                     "外部終端"
+                } else if node.hosts_service() {
+                    "HTTP 服務頁面"
                 } else if node
                     .console
                     .as_ref()

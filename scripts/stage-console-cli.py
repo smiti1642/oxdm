@@ -63,6 +63,9 @@ def check_cli(executable):
     manage = next((node for node in data["root"]["subcommands"] if node["command_id"] == "manage"), {})
     if manage.get("external_terminal") != "manage_v1":
         raise ValueError("Missing external terminal support for manage")
+    serve = next((node for node in data["root"]["subcommands"] if node["command_id"] == "serve"), {})
+    if serve.get("hosted_service") != "serve_stdin_v1":
+        raise ValueError("Missing hosted HTTP service support for serve")
     print(f"oxvif {data['cli_version']}: {executable}")
 
 
@@ -104,7 +107,7 @@ def check_bundle(bundle, mock):
                 raise ValueError(f"Bundled sidecar is not executable: {executable}")
             check_cli(executable)
             subprocess.run(
-                ["cargo", "test", "--locked", "console::tests::", "--", "--ignored"],
+                ["cargo", "test", "--locked", "--", "--ignored", "console::tests::", "http_service::tests::"],
                 env={
                     **os.environ,
                     "OXVIF_CONFIG_DIR": str(Path(work) / "oxvif-config"),
